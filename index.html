@@ -66,16 +66,34 @@
         box-shadow: 0 0 24px rgba(192, 38, 211, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
       .hero-glow {
+        position: relative;
+        overflow: hidden;
         background:
           radial-gradient(circle at 75% 30%, rgba(168, 85, 247, 0.52), transparent 52%),
           radial-gradient(circle at 18% 55%, rgba(217, 70, 239, 0.32), transparent 48%),
-          linear-gradient(180deg, rgba(16, 5, 38, 0.78), rgba(6, 2, 17, 0.98));
+          linear-gradient(180deg, rgba(16, 5, 38, 0.85), rgba(6, 2, 17, 0.98));
       }
-      .hero-logo-frame {
+      .hero-full-logo {
         position: relative;
-        box-shadow:
-          0 0 42px rgba(217, 70, 239, 0.65),
-          0 0 85px rgba(126, 34, 206, 0.42);
+        width: 100%;
+        height: 100%;
+        min-height: 360px;
+      }
+      .hero-full-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: drop-shadow(0 0 36px rgba(217, 70, 239, 0.7));
+      }
+      .hero-full-logo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, #0b031d 0%, rgba(11, 3, 29, 0.12) 22%, rgba(11, 3, 29, 0.12) 78%, #0b031d 100%),
+          linear-gradient(180deg, rgba(11, 3, 29, 0.55) 0%, transparent 18%, transparent 82%, #060211 100%);
       }
     </style>
   </head>
@@ -277,8 +295,8 @@
             </header>
 
             <section id="top" className="hero-glow border-b border-fuchsia-500/35">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 py-10 lg:grid-cols-12">
-                <div className="lg:col-span-6">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-0 px-4 lg:grid-cols-12">
+                <div className="flex flex-col justify-center py-10 lg:col-span-5 lg:pr-6">
                   <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.28em] text-fuchsia-300 ez-sub-glow">
                     <CrownIcon className="h-4 w-4 text-fuchsia-300" />
                     <span>Welcome to</span>
@@ -307,17 +325,11 @@
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center justify-center lg:col-span-3">
-                  <div className="hero-logo-frame overflow-hidden rounded-3xl border-2 border-fuchsia-400/70 bg-[#0d0420] p-1.5">
-                    <img
-                      src="./logo.png"
-                      alt="EZ STOR Emblem"
-                      className="h-56 w-56 rounded-2xl object-cover sm:h-64 sm:w-64 lg:h-72 lg:w-72"
-                    />
-                  </div>
+                <div className="hero-full-logo lg:col-span-4">
+                  <img src="./logo.png" alt="EZ STOR Full Banner Logo" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 lg:col-span-3 lg:grid-cols-1">
+                <div className="grid grid-cols-2 gap-3 py-8 lg:col-span-3 lg:grid-cols-1 lg:pl-4">
                   <button
                     onClick={() => scrollToStore("League of Legends")}
                     className="neon-card group flex flex-col justify-between rounded-2xl p-4 text-left transition"
