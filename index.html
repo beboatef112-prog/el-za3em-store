@@ -3,14 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EL_ZA3EM_STORE | الزعيم استور — Play • Boost • Win</title>
+    <title>EZ STOR — Play • Boost • Win</title>
     <meta
       name="description"
-      content="الزعيم استور EL_ZA3EM_STORE لبيع حسابات وخدمات الألعاب Valorant و League of Legends."
-    />
-    <meta
-      name="keywords"
-      content="الزعيم استور, EL_ZA3EM_STORE, Za3em Store, Valorant accounts, League of Legends boosting"
+      content="EZ STOR — Your ultimate gaming store for Valorant and League of Legends accounts, rank boosting, and services."
     />
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -47,50 +43,50 @@
 
       const INITIAL_LISTINGS = [
         {
-          id: "ZCM-101",
+          id: "EZ-101",
           title: "Valorant EUW — Ascendant 1 Ready | 14 Skins",
           game: "Valorant",
           region: "EUW",
           rank: "Ascendant",
           price: 68,
           delivery: "Instant",
-          seller: "EL_ZA3EM_STORE",
+          seller: "EZ STOR",
           rating: 4.9,
           notes: "Full email access negotiable, clean match history, zero restrictions."
         },
         {
-          id: "ZCM-102",
+          id: "EZ-102",
           title: "LoL EUW — Level 30 Hand-Leveled | 48k BE",
           game: "League of Legends",
           region: "EUW",
           rank: "Unranked",
           price: 11,
           delivery: "Instant",
-          seller: "EL_ZA3EM_STORE",
+          seller: "EZ STOR",
           rating: 5.0,
           notes: "Clean ARAM leveling, verified MMR, ready for ranked."
         },
         {
-          id: "ZCM-103",
+          id: "EZ-103",
           title: "LoL NA — Emerald IV MMR | 10 Placements",
           game: "League of Legends",
           region: "NA",
           rank: "Emerald",
           price: 54,
           delivery: "24h",
-          seller: "EL_ZA3EM_STORE",
+          seller: "EZ STOR",
           rating: 4.8,
           notes: "Duo or offline boost with live progress updates."
         },
         {
-          id: "ZCM-104",
+          id: "EZ-104",
           title: "Valorant EUW — Diamond 2 | Knife + Vandal",
           game: "Valorant",
           region: "EUW",
           rank: "Diamond",
           price: 49,
           delivery: "Instant",
-          seller: "EL_ZA3EM_STORE",
+          seller: "EZ STOR",
           rating: 4.9,
           notes: "Great entry account for competitive queues."
         }
@@ -99,7 +95,7 @@
       function App() {
         const [listings, setListings] = useState(() => {
           try {
-            const saved = localStorage.getItem("za3em_listings_v2");
+            const saved = localStorage.getItem("ez_stor_listings_v1");
             return saved ? JSON.parse(saved) : INITIAL_LISTINGS;
           } catch {
             return INITIAL_LISTINGS;
@@ -124,7 +120,7 @@
 
         useEffect(() => {
           try {
-            localStorage.setItem("za3em_listings_v2", JSON.stringify(listings));
+            localStorage.setItem("ez_stor_listings_v1", JSON.stringify(listings));
           } catch {}
         }, [listings]);
 
@@ -155,16 +151,16 @@
           if (!newTitle.trim()) return;
           setListings((prev) => [
             {
-              id: "ZCM-" + Math.floor(200 + Math.random() * 799),
+              id: "EZ-" + Math.floor(200 + Math.random() * 799),
               title: newTitle.trim(),
               game: newGame,
               region: newRegion,
               rank: newRank,
               price: Number(newPrice) || 15,
               delivery: "Instant",
-              seller: "EL_ZA3EM_STORE",
+              seller: "EZ STOR",
               rating: 5.0,
-              notes: "Verified EL_ZA3EM_STORE listing."
+              notes: "Verified EZ STOR listing."
             },
             ...prev
           ]);
@@ -179,23 +175,22 @@
 
         return (
           <div className="min-h-screen">
-            {/* Top Nav */}
             <header className="sticky top-0 z-40 border-b border-purple-500/30 bg-[#090316]/90 backdrop-blur">
               <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <a href="#top" className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-purple-700 font-black text-white shadow-[0_0_16px_rgba(192,38,211,0.7)]">
-                    Z
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-purple-700 font-black italic text-white shadow-[0_0_16px_rgba(192,38,211,0.7)]">
+                    EZ
                   </span>
                   <span className="text-lg font-black italic tracking-wider text-white">
-                    EL_ZA3EM_STORE
+                    EZ STOR
                   </span>
                 </a>
 
                 <nav className="hidden items-center gap-5 text-sm font-medium text-purple-100 md:flex">
                   <button onClick={() => scrollToStore("All")} className="hover:text-fuchsia-300">Home</button>
                   <button onClick={() => scrollToStore("All")} className="hover:text-fuchsia-300">Store</button>
-                  <button onClick={() => scrollToStore("League of Legends")} className="hover:text-fuchsia-300">LoL</button>
-                  <button onClick={() => scrollToStore("Valorant")} className="hover:text-fuchsia-300">Valorant</button>
+                  <button onClick={() => scrollToStore("League of Legends")} className="hover:text-fuchsia-300">Services</button>
+                  <a href="#reviews" className="hover:text-fuchsia-300">About</a>
                   <a href="#reviews" className="hover:text-fuchsia-300">Reviews</a>
                   <a href="#support" className="hover:text-fuchsia-300">Support</a>
                 </nav>
@@ -229,7 +224,6 @@
               </div>
             </header>
 
-            {/* Hero */}
             <section id="top" className="hero-glow border-b border-purple-500/30">
               <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-12 lg:grid-cols-12">
                 <div className="lg:col-span-7">
@@ -237,7 +231,7 @@
                     Welcome to
                   </p>
                   <h1 className="mt-1 text-5xl font-black italic tracking-tight text-white drop-shadow-[0_0_24px_rgba(192,38,211,0.75)] sm:text-6xl">
-                    EL_ZA3EM_STORE
+                    EZ STOR
                   </h1>
                   <p className="mt-2 text-sm font-extrabold tracking-[0.28em] text-purple-200">
                     PLAY • BOOST • WIN
@@ -254,16 +248,10 @@
                       Shop Now →
                     </button>
                     <button
-                      onClick={() => scrollToStore("Valorant")}
-                      className="rounded-xl border border-purple-400/50 bg-purple-950/60 px-4 py-3 text-sm font-semibold text-purple-100 hover:border-fuchsia-400"
+                      onClick={() => scrollToStore("All")}
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/50 bg-purple-950/60 text-lg font-bold text-white hover:border-fuchsia-400"
                     >
-                      Valorant
-                    </button>
-                    <button
-                      onClick={() => scrollToStore("League of Legends")}
-                      className="rounded-xl border border-purple-400/50 bg-purple-950/60 px-4 py-3 text-sm font-semibold text-purple-100 hover:border-fuchsia-400"
-                    >
-                      League of Legends
+                      &gt;
                     </button>
                   </div>
                 </div>
@@ -293,7 +281,6 @@
               </div>
             </section>
 
-            {/* Trust Strip */}
             <section className="border-b border-purple-500/30 bg-[#120629]/90">
               <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-4 text-xs sm:grid-cols-5">
                 {[
@@ -311,7 +298,6 @@
               </div>
             </section>
 
-            {/* Feature Cards Row */}
             <section className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 pt-8 md:grid-cols-3">
               <div
                 onClick={() => scrollToStore("League of Legends")}
@@ -337,8 +323,8 @@
 
               <div className="neon-card flex flex-col justify-between rounded-2xl p-5">
                 <div>
-                  <div className="text-base font-extrabold text-white">Join the EL_ZA3EM_STORE Family!</div>
-                  <div className="mt-1 text-xs text-purple-200/80">Get the best deals, drops & updates.</div>
+                  <div className="text-base font-extrabold text-white">Join the EZ STOR Family!</div>
+                  <div className="mt-1 text-xs text-purple-200/80">Get the best deals and updates!</div>
                 </div>
                 <button
                   onClick={() => setAuthOpen(true)}
@@ -349,7 +335,6 @@
               </div>
             </section>
 
-            {/* Store Listings */}
             <section id="store-section" className="mx-auto max-w-7xl px-4 py-10">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
@@ -413,7 +398,6 @@
               </div>
             </section>
 
-            {/* Bottom Row (Reviews / Trophy / Support) */}
             <section className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 pb-12 md:grid-cols-3">
               <div id="reviews" className="neon-card rounded-2xl p-5">
                 <div className="flex items-center justify-between">
@@ -430,7 +414,7 @@
 
               <div className="neon-card flex flex-col items-center justify-center rounded-2xl p-5 text-center">
                 <div className="text-3xl">🏆</div>
-                <div className="mt-1 text-2xl font-black italic text-white">EL_ZA3EM_STORE</div>
+                <div className="mt-1 text-2xl font-black italic text-white">EZ STOR</div>
                 <div className="text-[11px] font-bold tracking-widest text-fuchsia-300">
                   MORE THAN A STORE
                 </div>
@@ -440,7 +424,7 @@
                 <div>
                   <div className="text-base font-extrabold text-white">🎧 Need Help?</div>
                   <p className="mt-1 text-xs text-purple-200/80">
-                    Our Support Team is here for you on Discord & tickets.
+                    Our Support Team is here for you!
                   </p>
                 </div>
                 <a
@@ -452,7 +436,6 @@
               </div>
             </section>
 
-            {/* Footer */}
             <footer className="border-t border-purple-500/30 bg-[#070212]">
               <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-purple-200/80">
                 <div className="flex gap-4 font-semibold">
@@ -463,12 +446,11 @@
                   <span>TikTok</span>
                 </div>
                 <div className="font-bold italic text-fuchsia-300">
-                  EL_ZA3EM_STORE — PLAY • BOOST • WIN
+                  EZ STOR — PLAY • BOOST • WIN
                 </div>
               </div>
             </footer>
 
-            {/* Cart Drawer */}
             {cartOpen && (
               <div className="fixed inset-0 z-50 flex justify-end bg-black/75">
                 <div className="flex h-full w-full max-w-md flex-col justify-between border-l border-purple-500/40 bg-[#120629] p-5">
@@ -506,7 +488,7 @@
                     <button
                       disabled={!cart.length}
                       onClick={() => {
-                        setLastOrder({ id: "ZCM-" + Math.floor(100000 + Math.random() * 900000), total, count: cart.length });
+                        setLastOrder({ id: "EZ-" + Math.floor(100000 + Math.random() * 900000), total, count: cart.length });
                         setCart([]);
                         setCartOpen(false);
                       }}
@@ -519,7 +501,6 @@
               </div>
             )}
 
-            {/* Add Listing Modal */}
             {addOpen && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
                 <form onSubmit={handleAdd} className="neon-card w-full max-w-md space-y-3 rounded-2xl p-5">
@@ -552,7 +533,6 @@
               </div>
             )}
 
-            {/* Auth / Subscribe Modal */}
             {authOpen && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
                 <form
