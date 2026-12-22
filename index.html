@@ -71,6 +71,12 @@
           radial-gradient(circle at 18% 55%, rgba(217, 70, 239, 0.32), transparent 48%),
           linear-gradient(180deg, rgba(16, 5, 38, 0.78), rgba(6, 2, 17, 0.98));
       }
+      .hero-logo-frame {
+        position: relative;
+        box-shadow:
+          0 0 42px rgba(217, 70, 239, 0.65),
+          0 0 85px rgba(126, 34, 206, 0.42);
+      }
     </style>
   </head>
   <body>
@@ -271,8 +277,8 @@
             </header>
 
             <section id="top" className="hero-glow border-b border-fuchsia-500/35">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 py-12 lg:grid-cols-12">
-                <div className="lg:col-span-7">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 py-10 lg:grid-cols-12">
+                <div className="lg:col-span-6">
                   <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.28em] text-fuchsia-300 ez-sub-glow">
                     <CrownIcon className="h-4 w-4 text-fuchsia-300" />
                     <span>Welcome to</span>
@@ -301,19 +307,29 @@
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+                <div className="flex flex-col items-center justify-center lg:col-span-3">
+                  <div className="hero-logo-frame overflow-hidden rounded-3xl border-2 border-fuchsia-400/70 bg-[#0d0420] p-1.5">
+                    <img
+                      src="./logo.png"
+                      alt="EZ STOR Emblem"
+                      className="h-56 w-56 rounded-2xl object-cover sm:h-64 sm:w-64 lg:h-72 lg:w-72"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 lg:col-span-3 lg:grid-cols-1">
                   <button
                     onClick={() => scrollToStore("League of Legends")}
-                    className="neon-card group flex flex-col justify-between rounded-2xl p-5 text-left transition"
+                    className="neon-card group flex flex-col justify-between rounded-2xl p-4 text-left transition"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-tech rounded bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-bold text-fuchsia-200">
                         MOBA
                       </span>
-                      <span className="text-xl">⚔️</span>
+                      <span className="text-lg">⚔️</span>
                     </div>
-                    <div className="mt-8">
-                      <div className="font-display text-lg italic leading-tight text-white drop-shadow-[0_0_12px_rgba(217,70,239,0.7)]">
+                    <div className="mt-4">
+                      <div className="font-display text-base italic leading-tight text-white drop-shadow-[0_0_12px_rgba(217,70,239,0.7)]">
                         LEAGUE OF LEGENDS
                       </div>
                       <div className="mt-1 text-xs font-semibold text-purple-200/85">
@@ -324,16 +340,16 @@
 
                   <button
                     onClick={() => scrollToStore("Valorant")}
-                    className="neon-card group flex flex-col justify-between rounded-2xl p-5 text-left transition"
+                    className="neon-card group flex flex-col justify-between rounded-2xl p-4 text-left transition"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-tech rounded bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-bold text-fuchsia-200">
                         FPS
                       </span>
-                      <span className="text-xl">🎯</span>
+                      <span className="text-lg">🎯</span>
                     </div>
-                    <div className="mt-8">
-                      <div className="font-display text-xl italic leading-tight text-white drop-shadow-[0_0_12px_rgba(217,70,239,0.7)]">
+                    <div className="mt-4">
+                      <div className="font-display text-lg italic leading-tight text-white drop-shadow-[0_0_12px_rgba(217,70,239,0.7)]">
                         VALORANT
                       </div>
                       <div className="mt-1 text-xs font-semibold text-purple-200/85">
